@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Пока нас нет · Книжная иллюстрация</title>
+<meta name="theme-color" content="#f7f5f0">
+<meta name="robots" content="noindex, noarchive">
+<meta property="og:title" content="Пока нас нет">
+<meta property="og:description" content="Девять книжных иллюстраций">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aleksandrshmakovv-commits.github.io/poka-nas-net/images/1.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f8cd7d' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23ae5036' d='M0 26h8v-6h8v-6h8V8h8v7L0 32z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5f0;color:#171c1d}
+main{width:min(92vw,1300px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,28px);margin:clamp(24px,4vw,70px) auto}
+a{display:block;cursor:zoom-in;transition:transform .35s ease}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+main img{display:block;width:100%;height:auto;aspect-ratio:3/4}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){main a:hover{transform:translateY(-4px)}}
+@media(max-width:680px){main{grid-template-columns:1fr;margin:4vw auto;gap:5vw}}
+html:has(dialog[open]){overflow:hidden}
+dialog{background:#121314;border:0;padding:0;color:white;max-width:none;max-height:none;width:100%;height:100%;margin:0}
+dialog::backdrop{background:#121314}
+dialog[open]{display:grid;place-items:center}
+dialog img{max-width:100%;height:100dvh;width:100%;object-fit:contain;touch-action:pan-y pinch-zoom;user-select:none;display:block}
+button{color:inherit;position:absolute;display:grid;place-items:center;border:0;background:rgba(15,17,17,.4);border-radius:50%;width:48px;height:48px;cursor:pointer;transition:background .2s}
+button:hover{background:rgba(15,17,17,.76)}
+button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+#close{top:max(18px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right))}
+#prev,#next{top:calc(50% - 24px)}
+#prev{left:max(18px,env(safe-area-inset-left))}
+#next{right:max(18px,env(safe-area-inset-right))}
+@media(max-width:680px) and (orientation:portrait){
+ #prev,#next{top:auto;bottom:max(15px,env(safe-area-inset-bottom))}
+ #prev{left:calc(50% - 62px)} #next{right:calc(50% - 62px)}
+ dialog img{height:calc(100dvh - 156px)}
+}
+</style>
+</head>
+<body>
+<main aria-label="Пока нас нет. Девять книжных иллюстраций">
+<a href="images/1.jpg"><img src="images/1.jpg" alt="Женщина у стены со следом лестницы" fetchpriority="high"></a>
+<a href="images/2.jpg"><img src="images/2.jpg" alt="Пассажирка на корме ночного катера"></a>
+<a href="images/3.jpg"><img src="images/3.jpg" alt="Лестница у абрикосового дерева"></a>
+<a href="images/4.jpg"><img src="images/4.jpg" alt="Белая рубашка с красной нитью"></a>
+<a href="images/5.jpg"><img src="images/5.jpg" alt="Занавеска на ветру в освещённом окне гостиницы"></a>
+<a href="images/6.jpg"><img src="images/6.jpg" alt="Человек на вышке над морем"></a>
+<a href="images/7.jpg"><img src="images/7.jpg" alt="Киномеханик и его тень на экране"></a>
+<a href="images/8.jpg"><img src="images/8.jpg" alt="Красный поезд среди заснеженных полей"></a>
+<a href="images/9.jpg"><img src="images/9.jpg" alt="Мужчина несёт стул во время половодья"></a>
+</main>
+<dialog aria-label="Просмотр иллюстраций">
+<img alt="" draggable="false">
+<button id="close" aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></svg></button>
+<button id="prev" aria-label="Предыдущая картина"><svg viewBox="0 0 24 24"><path d="M15 4L7 12L15 20"/></svg></button>
+<button id="next" aria-label="Следующая картина"><svg viewBox="0 0 24 24"><path d="M9 4L17 12L9 20"/></svg></button>
+</dialog>
+<script>
+const frames=[...document.querySelectorAll('main a')],viewer=document.querySelector('dialog'),large=viewer.querySelector('img')
+let index=0, start=null
+function show(n){
+ index=(n+frames.length)%frames.length
+ const image=frames[index].firstElementChild
+ large.src=image.src
+ large.alt=image.alt
+}
+frames.forEach((f,i)=>f.onclick=e=>{
+ if(!viewer.showModal||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+ e.preventDefault()
+ show(i)
+ viewer.showModal()
+})
+viewer.querySelector('#close').onclick=()=>viewer.close()
+viewer.querySelector('#prev').onclick=()=>show(index-1)
+viewer.querySelector('#next').onclick=()=>show(index+1)
+viewer.onkeydown=e=>{
+ if(e.key==='ArrowRight')show(index+1)
+ if(e.key==='ArrowLeft')show(index-1)
+}
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
+large.onclick=e=>{
+ const scale=Math.min(large.clientWidth/large.naturalWidth,large.clientHeight/large.naturalHeight)
+ if(Math.abs(e.offsetX-large.clientWidth/2)>scale*large.naturalWidth/2 ||
+    Math.abs(e.offsetY-large.clientHeight/2)>scale*large.naturalHeight/2)viewer.close()
+}
+large.ontouchstart=e=>start=e.touches.length===1?e.touches[0]:null
+large.ontouchcancel=()=>start=null
+large.addEventListener('touchend',e=>{
+ if(!start||e.touches.length)return
+ const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY
+ start=null
+ if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.5){
+   if(e.cancelable)e.preventDefault()
+   show(index+(dx<0?1:-1))
+ }
+},{passive:false})
+</script>
+</body>
+</html>
